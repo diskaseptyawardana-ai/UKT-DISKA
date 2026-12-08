@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sistem Peminjaman Alat Praktik</title>
+
+    <!-- Tailwind CSS -->
+    <link href="./dist/output.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        input, select {
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #a78bfa;
+            box-shadow: 0 0 0 2px #ede9fe;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            min-width: 750px;
+        }
+
+        .btn-edit {
+            background: #ddd6fe;
+            color: #6d28d9;
+        }
+
+        .btn-delete {
+            background: #fce7f3;
+            color: #be185d;
+        }
+    </style>
+</head>
+
+<body class="bg-purple-50 min-h-screen">
+
+    <!-- HEADER -->
+    <header class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex flex-wrap justify-between items-center gap-3">
+
+            <div>
+                <h1 class="text-xl md:text-2xl font-bold text-purple-700">
+                    Sistem Peminjaman Alat
+                </h1>
+
+                <p class="text-sm text-gray-500 mt-1">
+                    Sistem Informasi Peminjaman Alat Praktik Sekolah
+                </p>
+            </div>
+
+            <div class="bg-pink-100 text-pink-700 px-5 py-2 rounded-full font-semibold text-sm">
+                Administrator
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- KONTEN UTAMA -->
+    <main class="max-w-7xl mx-auto px-5 py-8">
+
+        <!-- JUDUL DASHBOARD -->
+        <section class="mb-8">
+
+            <h2 class="text-2xl font-bold text-gray-800">
+                Dashboard
+            </h2>
+
+            <p class="text-gray-500 mt-2">
+                Selamat datang di Sistem Peminjaman Alat Praktik.
+                Kelola data alat dan peminjaman dengan mudah.
+            </p>
+
+        </section>
+
+
+        <!-- STATISTIK -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+
+            <!-- TOTAL ALAT -->
+            <div class="bg-white rounded-2xl shadow-sm p-6 border-l-4 border-purple-400">
+
+                <div class="flex justify-between items-center">
+
+                    <div>
+                        <p class="text-gray-500 text-sm">
+                            Total Alat
+                        </p>
+
+                        <h3 id="total-alat"
+                            class="text-3xl font-bold text-purple-700 mt-3">
+                            0
+                        </h3>
+                    </div>
+
+                    <div class="bg-purple-100 p-4 rounded-xl text-2xl">
+                        📦
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- SEDANG DIPINJAM -->
+            <div class="bg-white rounded-2xl shadow-sm p-6 border-l-4 border-pink-400">
+
+                <div class="flex justify-between items-center">
+
+                    <div>
+                        <p class="text-gray-500 text-sm">
+                            Sedang Dipinjam
+                        </p>
+
+                        <h3 id="total-pinjam"
+                            class="text-3xl font-bold text-pink-600 mt-3">
+                            0
+                        </h3>
+                    </div>
+
+                    <div class="bg-pink-100 p-4 rounded-xl text-2xl">
+                        📋
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- DIKEMBALIKAN -->
+            <div class="bg-white rounded-2xl shadow-sm p-6 border-l-4 border-indigo-400">
+
+                <div class="flex justify-between items-center">
+
+                    <div>
+                        <p class="text-gray-500 text-sm">
+                            Sudah Dikembalikan
+                        </p>
+
+                        <h3 id="total-kembali"
+                            class="text-3xl font-bold text-indigo-600 mt-3">
+                            0
+                        </h3>
+                    </div>
+
+                    <div class="bg-indigo-100 p-4 rounded-xl text-2xl">
+                        ✅
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- PESAN NOTIFIKASI -->
+        <div id="pesan"
+            class="hidden mb-6 p-4 rounded-xl text-sm">
+        </div>
+
+
+        <!-- FORM PEMINJAMAN -->
+        <section class="bg-white rounded-2xl shadow-sm p-6 mb-8">
+
+            <div class="flex justify-between items-center flex-wrap gap-3 mb-6">
+
+                <div>
+                    <h2 class="text-xl font-bold text-purple-700">
+                        Form Peminjaman Alat
+                    </h2>
+
+                    <p class="text-sm text-gray-500 mt-1">
+                        Silakan isi data peminjaman alat praktik.
+                    </p>
+                </div>
+
+                <span class="bg-purple-100 text-purple-700 px-4 py-2 rounded-full text-xs font-semibold">
+                    Formulir Peminjaman
+                </span>
+
+            </div>
+
+
+            <form id="form-peminjaman">
+
+                <!-- ID UNTUK EDIT DATA -->
+                <input type="hidden" id="id_peminjaman">
+
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+
+                    <!-- NAMA PEMINJAM -->
+                    <div>
+
+                        <label for="nama_peminjam"
+                            class="block text-sm font-semibold text-gray-700 mb-2">
+                            Nama Peminjam
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nama_peminjam"
+                            placeholder="Masukkan nama peminjam"
+                            required
+                            class="w-full border border-purple-200 rounded-xl px-4 py-3">
+
+                    </div>
+
+
+                    <!-- KELAS -->
+                    <div>
+
+                        <label for="kelas"
+                            class="block text-sm font-semibold text-gray-700 mb-2">
+                            Kelas
+                        </label>
+
+                        <input
+                            type="text"
+                            id="kelas"
+                            placeholder="Contoh: XI RPL A"
+                            required
+                            class="w-full border border-purple-200 rounded-xl px-4 py-3">
+
+                    </div>
+
+
+                    <!-- PILIH ALAT -->
+                    <div>
+
+                        <label for="id_alat"
+                            class="block text-sm font-semibold text-gray-700 mb-2">
+                            Daftar Alat Praktik
+                        </label>
+
+                        <select
+                            id="id_alat"
+                            required
+                            class="w-full border border-purple-200 rounded-xl px-4 py-3">
+
+                            <option value="">
+                                Pilih alat praktik
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- JUMLAH -->
+                    <div>
+
+                        <label for="jumlah"
+                            class="block text-sm font-semibold text-gray-700 mb-2">
+                            Jumlah Pinjam
+                        </label>
+
+                        <input
+                            type="number"
+                            id="jumlah"
+                            min="1"
+                            placeholder="Masukkan jumlah pinjam"
+                            required
+                            class="w-full border border-purple-200 rounded-xl px-4 py-3">
+
+                    </div>
+
+
+                    <!-- TANGGAL PENGEMBALIAN -->
+                    <div>
+
+                        <label for="tanggal_kembali"
+                            class="block text-sm font-semibold text-gray-700 mb-2">
+                            Tanggal Pengembalian
+                        </label>
+
+                        <input
+                            type="date"
+                            id="tanggal_kembali"
+                            required
+                            class="w-full border border-purple-200 rounded-xl px-4 py-3">
+
+                    </div>
+
+
+                    <!-- TOMBOL -->
+                    <div class="flex items-end gap-3">
+
+                        <button
+                            type="submit"
+                            id="btn-simpan"
+                            class="flex-1 bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 rounded-xl transition">
+
+                            + Simpan Peminjaman
+
+                        </button>
+
+                        <button
+                            type="reset"
+                            id="btn-reset"
+                            class="bg-pink-100 hover:bg-pink-200 text-pink-700 font-semibold px-5 py-3 rounded-xl transition">
+
+                            Reset
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+
+        <!-- TABEL PEMINJAMAN -->
+        <section class="bg-white rounded-2xl shadow-sm p-6 mb-8">
+
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
+
+                <div>
+                    <h2 class="text-xl font-bold text-purple-700">
+                        Daftar Peminjaman
+                    </h2>
+
+                    <p class="text-sm text-gray-500 mt-1">
+                        Data seluruh peminjaman alat praktik.
+                    </p>
+                </div>
+
+                <div class="bg-pink-100 text-pink-700 px-4 py-2 rounded-full text-sm font-semibold">
+                    Data Peminjaman
+                </div>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table class="w-full text-sm text-left">
+
+                    <thead class="bg-purple-100 text-purple-800">
+
+                        <tr>
+                            <th class="p-3">No</th>
+                            <th class="p-3">Nama Peminjam</th>
+                            <th class="p-3">Kelas</th>
+                            <th class="p-3">Nama Alat</th>
+                            <th class="p-3">Jumlah</th>
+                            <th class="p-3">Kondisi</th>
+                            <th class="p-3">Tanggal Pinjam</th>
+                            <th class="p-3">Tanggal Kembali</th>
+                            <th class="p-3">Status</th>
+                            <th class="p-3">Aksi</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="tabel-peminjaman">
+
+                        <tr>
+                            <td colspan="10"
+                                class="text-center p-6 text-gray-400">
+                                Memuat data peminjaman...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- TABEL DAFTAR ALAT -->
+        <section class="bg-white rounded-2xl shadow-sm p-6">
+
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
+
+                <div>
+                    <h2 class="text-xl font-bold text-purple-700">
+                        Daftar Alat Praktik
+                    </h2>
+
+                    <p class="text-sm text-gray-500 mt-1">
+                        Informasi alat dan ketersediaan stok.
+                    </p>
+                </div>
+
+                <div class="bg-purple-100 text-purple-700 px-4 py-2 rounded-full text-sm font-semibold">
+                    Data Inventaris
+                </div>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table class="w-full text-sm text-left">
+
+                    <thead class="bg-pink-100 text-pink-800">
+
+                        <tr>
+                            <th class="p-3">No</th>
+                            <th class="p-3">Nama Alat</th>
+                            <th class="p-3">Kategori</th>
+                            <th class="p-3">Kondisi</th>
+                            <th class="p-3">Stok</th>
+                            <th class="p-3">Lokasi</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="tabel-alat">
+
+                        <tr>
+                            <td colspan="6"
+                                class="text-center p-6 text-gray-400">
+                                Memuat data alat...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- FOOTER -->
+    <footer class="text-center py-6 mt-8">
+
+        <p class="text-sm text-gray-500">
+            © 2026 Sistem Informasi Peminjaman Alat Praktik Sekolah
+        </p>
+
+        <p class="text-xs text-purple-400 mt-1">
+            Dibuat untuk Ujian Praktik Kejuruan RPL
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="./js/app.js"></script>
+
+</body>
+
+</html>
